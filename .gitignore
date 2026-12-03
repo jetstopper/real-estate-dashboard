@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+venv/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Данные (генерируются скриптами)
+data/*.csv
+output/*.xlsx
+
+# Playwright
+cian_browser_profile/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

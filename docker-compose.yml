@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  parser:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    command: python -m src.parser
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  analyzer:
+    build: .
+    volumes:
+      - ./data:/app/data
+    command: python -m src.analyzer
+    depends_on:
+      - parser
+
+  dashboard:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    command: python -m src.dashboard
+    depends_on:
+      - analyzer
